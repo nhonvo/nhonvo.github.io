@@ -4,90 +4,94 @@ interface Props {
 }
 
 const { certifications } = Astro.props;
-
-const accentStyles: Record<string, { bg: string; text: string; hover: string }> = {
-  indigo: { bg: 'bg-indigo-500/20 text-indigo-400', text: 'text-indigo-400', hover: 'group-hover:text-indigo-300' },
-  amber: { bg: 'bg-amber-500/20 text-amber-400', text: 'text-amber-400', hover: 'group-hover:text-amber-300' },
-  emerald: { bg: 'bg-emerald-500/20 text-emerald-400', text: 'text-emerald-400', hover: 'group-hover:text-emerald-300' },
-  cyan: { bg: 'bg-cyan-500/20 text-cyan-400', text: 'text-cyan-400', hover: 'group-hover:text-cyan-300' },
-};
+const featuredCerts = certifications.slice(0, 4);
+const extraCerts = certifications.slice(4);
 ---
 
-<section id="certifications" class="max-w-7xl mx-auto px-6 py-16">
-  <div class="text-center max-w-2xl mx-auto mb-12">
-    <div class="text-xs font-mono uppercase text-indigo-400 tracking-wider">Credentials</div>
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Professional Certifications</h2>
-    <p class="text-sm text-slate-400 mt-2">
-      Industry-recognized accreditations in Cloud Architecture, AI tooling, and Database design.
+<section id="certifications" class="max-w-6xl mx-auto px-5 sm:px-6 py-14">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+    <div>
+      <div class="text-xs font-mono uppercase text-indigo-400 tracking-wider">Verified Credentials</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Key Certifications</h2>
+    </div>
+    <p class="text-xs font-mono text-slate-400">
+      Showing top 4 of {certifications.length} verified credentials
     </p>
   </div>
 
-  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-    {certifications.map((c: any) => {
-      const style = accentStyles[c.accent] || accentStyles.indigo;
-      return c.image ? (
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class={`w-10 h-10 rounded-xl flex items-center justify-center text-lg ${style.bg}`}>
-                <i class={`fa-solid fa-${c.icon}`}></i>
-              </div>
-              <span class={`text-xs font-mono ${style.text}`}>Verified</span>
-            </div>
-            <div class="mb-3 gallery-img-container rounded-xl overflow-hidden border border-white/10 max-h-32">
-              <img
-                src={c.image}
-                alt={c.title}
-                loading="lazy"
-                class="w-full h-32 object-cover preview-img cursor-pointer"
-                data-caption={c.image_caption || c.title}
-              />
-            </div>
-            <h3 class="font-bold text-white text-base">{c.title}</h3>
-            <div class="text-xs text-slate-400 mb-2">{c.issuer} • {c.year}</div>
-            <p class="text-xs text-slate-400 leading-relaxed">{c.description}</p>
+  <div class="grid sm:grid-cols-2 gap-4">
+    {featuredCerts.map((c: any) => (
+      <div class="surface-card rounded-2xl p-5 flex items-start justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/25 flex items-center justify-center shrink-0">
+            <i class={`fa-solid fa-${c.icon}`}></i>
           </div>
-          <div class="pt-4 flex gap-2 border-t border-white/5 mt-4">
+          <div>
+            <h3 class="font-bold text-white text-sm sm:text-base leading-snug">{c.title}</h3>
+            <div class="text-xs text-slate-400 font-mono mt-0.5">{c.issuer} · {c.year}</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">{c.description}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-end gap-1.5 shrink-0">
+          {c.verify_url && (
+            <a
+              href={c.verify_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-indigo-600 text-slate-300 hover:text-white text-[11px] font-mono border border-white/10 transition-colors"
+            >
+              Verify ↗
+            </a>
+          )}
+          {c.image && (
             <button
               type="button"
               data-modal-src={c.image}
               data-modal-caption={c.image_caption || c.title}
-              class="modal-trigger flex-1 py-1.5 text-center rounded-lg bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 text-xs font-semibold transition-colors border border-emerald-700/40 cursor-pointer"
+              class="modal-trigger px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-[11px] font-mono border border-emerald-500/25 transition-colors cursor-pointer"
             >
-              <i class="fa-solid fa-expand mr-1"></i> Preview Cert
+              Cert <i class="fa-solid fa-expand text-[9px]"></i>
             </button>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {extraCerts.length > 0 && (
+    <details class="mt-4 group">
+      <summary class="list-none cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-mono text-slate-300 transition-colors select-none">
+        <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-open:rotate-180"></i>
+        <span class="group-open:hidden">Show {extraCerts.length} more certifications</span>
+        <span class="hidden group-open:inline">Show fewer certifications</span>
+      </summary>
+
+      <div class="grid sm:grid-cols-2 gap-4 mt-4">
+        {extraCerts.map((c: any) => (
+          <div class="surface-card rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-slate-800 text-cyan-400 flex items-center justify-center shrink-0">
+                <i class={`fa-solid fa-${c.icon} text-sm`}></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-white text-sm">{c.title}</h3>
+                <div class="text-xs text-slate-400 font-mono">{c.issuer} · {c.year}</div>
+              </div>
+            </div>
             {c.verify_url && (
               <a
                 href={c.verify_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors"
+                class="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-indigo-600 text-slate-300 hover:text-white text-[11px] font-mono border border-white/10 transition-colors shrink-0"
               >
                 Verify ↗
               </a>
             )}
           </div>
-        </div>
-      ) : (
-        <a
-          href={c.verify_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="glass-card rounded-2xl p-6 group block"
-        >
-          <div class="flex items-center justify-between mb-4">
-            <div class={`w-10 h-10 rounded-xl flex items-center justify-center text-lg ${style.bg}`}>
-              <i class={`fa-solid fa-${c.icon}`}></i>
-            </div>
-            <span class={`text-xs font-mono group-hover:translate-x-1 transition-transform ${style.text}`}>
-              Verify ↗
-            </span>
-          </div>
-          <h3 class={`font-bold text-white text-base transition-colors ${style.hover}`}>{c.title}</h3>
-          <div class="text-xs text-slate-400 mb-2">{c.issuer} • {c.year}</div>
-          <p class="text-xs text-slate-400 leading-relaxed">{c.description}</p>
-        </a>
-      );
-    })}
-  </div>
+        ))}
+      </div>
+    </details>
+  )}
 </section>

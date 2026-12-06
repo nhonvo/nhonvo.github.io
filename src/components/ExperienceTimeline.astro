@@ -12,56 +12,71 @@ function formatHighlight(text: string): string {
 }
 ---
 
-<section id="experience" class="max-w-7xl mx-auto px-6 py-16">
-  <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+<section id="experience" class="max-w-6xl mx-auto px-5 sm:px-6 py-14">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
     <div>
-      <div class="text-xs font-mono uppercase text-indigo-400 tracking-wider">Career Trajectory</div>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Engineering Experience</h2>
+      <div class="text-xs font-mono uppercase text-indigo-400 tracking-wider">Career</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Engineering Experience</h2>
     </div>
-    <p class="text-sm text-slate-400 mt-2 md:mt-0 max-w-md">
-      Auto-synced directly from my CV source of truth (<span class="font-mono text-indigo-300">RenderCV</span>) — zero drift between web and PDF.
+    <p class="text-xs font-mono text-slate-400">
+      Highlighting top impact · Expand any role for full details
     </p>
   </div>
 
-  <div class="space-y-8 relative before:hidden md:before:block before:absolute before:left-5 before:top-4 before:bottom-4 before:w-px before:bg-gradient-to-b before:from-indigo-500/60 before:via-cyan-500/40 before:to-transparent">
-    {experience.map((role: any, idx: number) => (
-      <div class="md:pl-14 relative">
-        <div class="hidden md:flex absolute left-2.5 top-7 w-5 h-5 rounded-full bg-[#090d16] border-2 border-indigo-500 items-center justify-center shadow-lg shadow-indigo-500/40">
-          <span class={`w-2 h-2 rounded-full ${idx === 0 ? 'bg-emerald-400' : 'bg-indigo-400'}`}></span>
-        </div>
-
-        <article class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
-            <div>
-              <h3 class="text-xl font-bold text-white">{role.position}</h3>
-              <div class="text-sm text-indigo-300 font-medium mt-0.5">{role.company}</div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-              <span class="px-3 py-1 rounded-full bg-indigo-950/80 text-indigo-300 border border-indigo-700/50">
+  <div class="grid md:grid-cols-2 gap-6">
+    {experience.map((role: any, idx: number) => {
+      const topHighlights = role.highlights.slice(0, 3);
+      const extraHighlights = role.highlights.slice(3);
+      return (
+        <article class="surface-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-white/[0.08]">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class={`w-2 h-2 rounded-full ${idx === 0 ? 'bg-emerald-400' : 'bg-indigo-400'}`}></span>
+                  <h3 class="text-lg font-bold text-white">{role.position}</h3>
+                </div>
+                <div class="text-xs text-indigo-300 font-medium mt-1">{role.company}</div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-md bg-white/[0.05] text-slate-300 border border-white/10 text-[11px] font-mono">
                 {role.start_date} – {role.end_date}
               </span>
-              <span class="px-3 py-1 rounded-full bg-slate-800/80 text-slate-400">
-                {role.location}
-              </span>
             </div>
+
+            <ul class="space-y-3 text-[13px] text-slate-400 leading-relaxed">
+              {topHighlights.map((bullet: string) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-indigo-400 mt-1.5 text-[9px] shrink-0">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </span>
+                  <span set:html={formatHighlight(bullet)} />
+                </li>
+              ))}
+            </ul>
+
+            {extraHighlights.length > 0 && (
+              <details class="mt-4 pt-3 border-t border-white/[0.06] group">
+                <summary class="list-none cursor-pointer text-xs font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 select-none">
+                  <i class="fa-solid fa-plus text-[10px] group-open:hidden"></i>
+                  <i class="fa-solid fa-minus text-[10px] hidden group-open:inline"></i>
+                  <span class="group-open:hidden">Show {extraHighlights.length} more technical highlights</span>
+                  <span class="hidden group-open:inline">Hide extra highlights</span>
+                </summary>
+                <ul class="mt-3 space-y-2.5 text-[13px] text-slate-400 leading-relaxed">
+                  {extraHighlights.map((bullet: string) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-slate-500 mt-1.5 text-[9px] shrink-0">
+                        <i class="fa-solid fa-chevron-right"></i>
+                      </span>
+                      <span set:html={formatHighlight(bullet)} />
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </div>
-
-          {role.summary && (
-            <p class="text-sm text-slate-300 mb-4 leading-relaxed">{role.summary}</p>
-          )}
-
-          <ul class="space-y-2.5 text-sm text-slate-400 leading-relaxed">
-            {role.highlights.map((bullet: string) => (
-              <li class="flex items-start gap-2.5">
-                <span class="text-indigo-400 mt-1.5 text-[10px]">
-                  <i class="fa-solid fa-chevron-right"></i>
-                </span>
-                <span set:html={formatHighlight(bullet)} />
-              </li>
-            ))}
-          </ul>
         </article>
-      </div>
-    ))}
+      );
+    })}
   </div>
 </section>

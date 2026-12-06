@@ -1,0 +1,136 @@
+---
+interface Props {
+  candidate: any;
+  links: any;
+}
+
+const { candidate, links } = Astro.props;
+---
+
+<section id="contact" class="max-w-6xl mx-auto px-5 sm:px-6 py-16">
+  <div class="relative overflow-hidden rounded-3xl surface-card p-7 sm:p-10 border-indigo-500/25">
+    <div class="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full bg-indigo-600/15 blur-3xl"></div>
+
+    <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+      <!-- Left: Direct Contact CTA -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Available for Senior .NET / Cloud / AI Backend Roles</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Let's Build Something Reliable
+        </h2>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+          Have a Senior Backend, Cloud Architecture, or AI Engineering opportunity — or want to talk distributed systems?
+          Email or LinkedIn are the fastest ways to reach me.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href={`mailto:${links.email}`}
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 transition-all flex items-center gap-2"
+          >
+            <i class="fa-solid fa-envelope"></i> Email Me
+          </a>
+
+          <button
+            type="button"
+            id="copy-email-btn"
+            data-email={links.email}
+            class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 text-xs font-mono border border-white/10 transition-colors flex items-center gap-2 cursor-pointer"
+          >
+            <i class="fa-regular fa-copy text-indigo-400"></i>
+            <span id="copy-email-label">{links.email}</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-slate-400">
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-location-dot text-indigo-400"></i> {candidate.location} (GMT+7)
+          </span>
+          <span class="flex items-center gap-1.5">
+            <i class="fa-regular fa-clock text-cyan-400"></i> Typical reply: &lt; 24h
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Direct Channel Cards -->
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+        <a
+          href={links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-sky-400/40 p-4 transition-all group"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <i class="fa-brands fa-linkedin text-xl text-sky-400"></i>
+            <span class="text-xs text-slate-500 group-hover:text-sky-300">↗</span>
+          </div>
+          <div class="font-bold text-white text-sm">LinkedIn</div>
+          <div class="text-[11px] font-mono text-slate-400 mt-0.5">Fastest for recruiters</div>
+        </a>
+
+        <a
+          href={links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/30 p-4 transition-all group"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <i class="fa-brands fa-github text-xl text-white"></i>
+            <span class="text-xs text-slate-500 group-hover:text-white">↗</span>
+          </div>
+          <div class="font-bold text-white text-sm">GitHub</div>
+          <div class="text-[11px] font-mono text-slate-400 mt-0.5">Code &amp; OSS templates</div>
+        </a>
+
+        <a
+          href={links.knowledge_hub}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyan-400/40 p-4 transition-all group"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <i class="fa-solid fa-brain text-xl text-cyan-400"></i>
+            <span class="text-xs text-slate-500 group-hover:text-cyan-300">↗</span>
+          </div>
+          <div class="font-bold text-white text-sm">GraphMind</div>
+          <div class="text-[11px] font-mono text-slate-400 mt-0.5">Engineering notes</div>
+        </a>
+
+        <a
+          href={links.youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-red-400/40 p-4 transition-all group"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <i class="fa-brands fa-youtube text-xl text-red-400"></i>
+            <span class="text-xs text-slate-500 group-hover:text-red-300">↗</span>
+          </div>
+          <div class="font-bold text-white text-sm">YouTube</div>
+          <div class="text-[11px] font-mono text-slate-400 mt-0.5">@nhonvo-dev</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyLabel = document.getElementById('copy-email-label');
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email;
+    if (!email || !navigator.clipboard || !copyLabel) return;
+    await navigator.clipboard.writeText(email);
+    const original = copyLabel.textContent;
+    copyLabel.textContent = 'Copied to clipboard!';
+    setTimeout(() => {
+      copyLabel.textContent = original;
+    }, 1800);
+  });
+</script>

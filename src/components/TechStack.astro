@@ -1,0 +1,40 @@
+---
+interface Props {
+  techStack: any[];
+}
+
+const { techStack } = Astro.props;
+
+const iconColor = (accent: string) => {
+  if (accent === 'cyan') return 'text-cyan-400';
+  if (accent === 'emerald') return 'text-emerald-400';
+  if (accent === 'amber') return 'text-amber-400';
+  return 'text-indigo-400';
+};
+---
+
+<section id="tech-stack" class="max-w-7xl mx-auto px-6 py-16">
+  <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/10">
+    <div class="max-w-2xl mb-8">
+      <div class="text-xs font-mono uppercase text-indigo-400 tracking-wider">Capabilities</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Core Technical Stack & Architecture</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {techStack.map((group: any) => (
+        <div class="space-y-3">
+          <div class="text-sm font-bold text-white flex items-center gap-2">
+            <i class={`fa-solid fa-${group.icon} ${iconColor(group.accent)}`}></i> {group.title}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {group.items.map((item: string) => (
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800/80 text-slate-300">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

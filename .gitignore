@@ -1,0 +1,9 @@
+# Dependencies & Build
+node_modules/
+dist/
+.astro/
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db

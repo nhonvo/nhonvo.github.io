@@ -1,0 +1,139 @@
+---
+interface Props {
+  links: any;
+}
+
+const { links } = Astro.props;
+
+const actions = [
+  { label: 'Jump to About', keywords: 'about hero bio', icon: 'user', href: '#about' },
+  { label: 'Jump to Experience', keywords: 'experience work fpt career', icon: 'briefcase', href: '#experience' },
+  { label: 'Jump to Flagship Projects', keywords: 'projects portfolio code', icon: 'rocket', href: '#projects' },
+  { label: 'Jump to Tech Stack', keywords: 'skills stack dotnet aws', icon: 'layer-group', href: '#tech-stack' },
+  { label: 'Jump to Certifications', keywords: 'certs credentials gh300 aws mongodb', icon: 'certificate', href: '#certifications' },
+  { label: 'Jump to Honors & Awards', keywords: 'awards hackathon scholarship', icon: 'trophy', href: '#honors' },
+  { label: 'Open Fullscreen CV Viewer', keywords: 'cv resume pdf viewer', icon: 'file-contract', href: links.cv_viewer },
+  { label: 'Download 1-Page CV (PDF)', keywords: 'download resume pdf one page', icon: 'download', href: links.cv_one_page_pdf, download: true },
+  { label: 'Download Master CV (PDF)', keywords: 'download full master pdf', icon: 'file-pdf', href: links.cv_master_pdf, download: true },
+  { label: 'Open GraphMind Knowledge Hub', keywords: 'blog quartz notes garden', icon: 'brain', href: links.knowledge_hub, external: true },
+  { label: 'Open GitHub Profile', keywords: 'github repos code', icon: 'code-branch', href: links.github, external: true },
+  { label: 'Open LinkedIn Profile', keywords: 'linkedin social contact', icon: 'id-badge', href: links.linkedin, external: true },
+  { label: `Copy Email (${links.email})`, keywords: 'email contact copy', icon: 'envelope', copy: links.email },
+];
+---
+
+<div
+  id="cmd-palette"
+  class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-start justify-center pt-[14vh] p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Command Palette"
+>
+  <div class="w-full max-w-lg rounded-2xl bg-slate-900/95 border border-white/15 shadow-2xl overflow-hidden">
+    <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
+      <i class="fa-solid fa-magnifying-glass text-indigo-400 text-sm"></i>
+      <input
+        id="cmd-input"
+        type="text"
+        placeholder="Type a command or jump to section..."
+        class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
+        autocomplete="off"
+      />
+      <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-800 text-slate-400 border border-white/10">ESC</kbd>
+    </div>
+
+    <ul id="cmd-list" class="max-h-80 overflow-y-auto p-2 space-y-1">
+      {actions.map((item) => (
+        <li data-keywords={`${item.label.toLowerCase()} ${item.keywords}`}>
+          {item.copy ? (
+            <button
+              type="button"
+              data-copy={item.copy}
+              class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm text-slate-300 hover:bg-indigo-600/20 hover:text-white transition-colors cursor-pointer"
+            >
+              <span class="flex items-center gap-3">
+                <i class={`fa-solid fa-${item.icon} w-4 text-indigo-400`}></i>
+                <span>{item.label}</span>
+              </span>
+              <span class="text-[10px] font-mono text-slate-500">COPY</span>
+            </button>
+          ) : (
+            <a
+              href={item.href}
+              download={item.download ? '' : undefined}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+              class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-indigo-600/20 hover:text-white transition-colors"
+            >
+              <span class="flex items-center gap-3">
+                <i class={`fa-solid fa-${item.icon} w-4 text-indigo-400`}></i>
+                <span>{item.label}</span>
+              </span>
+              <span class="text-[10px] font-mono text-slate-500">
+                {item.external ? '↗' : item.download ? 'PDF' : '↵'}
+              </span>
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <div class="px-4 py-2 border-t border-white/10 text-[11px] font-mono text-slate-500 flex items-center justify-between">
+      <span>Quick Navigation</span>
+      <span>Press ⌘K / Ctrl+K anywhere</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const palette = document.getElementById('cmd-palette');
+  const input = document.getElementById('cmd-input') as HTMLInputElement | null;
+  const openBtn = document.getElementById('open-cmd-btn');
+  const items = document.querySelectorAll<HTMLLIElement>('#cmd-list > li');
+
+  function openPalette() {
+    if (!palette || !input) return;
+    palette.classList.remove('hidden');
+    input.value = '';
+    items.forEach((li) => (li.style.display = ''));
+    setTimeout(() => input.focus(), 10);
+  }
+
+  function closePalette() {
+    palette?.classList.add('hidden');
+  }
+
+  openBtn?.addEventListener('click', openPalette);
+
+  palette?.addEventListener('click', (e) => {
+    if (e.target === palette) closePalette();
+  });
+
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    items.forEach((li) => {
+      const kw = li.dataset.keywords || '';
+      li.style.display = kw.includes(q) ? '' : 'none';
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('.cmd-item').forEach((el) => {
+    el.addEventListener('click', async () => {
+      const copyVal = el.dataset.copy;
+      if (copyVal && navigator.clipboard) {
+        await navigator.clipboard.writeText(copyVal);
+      }
+      closePalette();
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (palette?.classList.contains('hidden')) openPalette();
+      else closePalette();
+    } else if (e.key === 'Escape' && palette && !palette.classList.contains('hidden')) {
+      closePalette();
+    }
+  });
+</script>

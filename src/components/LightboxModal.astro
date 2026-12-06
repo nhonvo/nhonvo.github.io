@@ -1,0 +1,71 @@
+<div
+  id="image-modal"
+  class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Certificate Preview"
+>
+  <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center">
+    <button
+      id="modal-close"
+      type="button"
+      aria-label="Close Preview"
+      class="absolute -top-12 right-0 text-white hover:text-indigo-400 text-3xl font-bold p-2 transition-colors cursor-pointer"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img
+      id="modal-img"
+      src=""
+      alt="Credential Certificate"
+      class="max-w-full max-h-[80vh] rounded-xl shadow-2xl object-contain border border-white/10"
+    />
+    <div id="modal-caption" class="text-sm text-slate-200 mt-4 text-center font-medium font-sans"></div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('image-modal');
+  const modalImg = document.getElementById('modal-img') as HTMLImageElement | null;
+  const modalCaption = document.getElementById('modal-caption');
+  const closeBtn = document.getElementById('modal-close');
+
+  function openModal(src: string, caption: string) {
+    if (!modal || !modalImg || !modalCaption) return;
+    modalImg.src = src;
+    modalCaption.textContent = caption;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modal || !modalImg) return;
+    modal.classList.add('hidden');
+    modalImg.src = '';
+    document.body.style.overflow = 'auto';
+  }
+
+  document.querySelectorAll<HTMLImageElement>('.preview-img').forEach((img) => {
+    img.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(img.src, img.getAttribute('data-caption') || img.alt);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.modal-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.dataset.modalSrc;
+      if (src) openModal(src, btn.dataset.modalCaption || '');
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+</script>

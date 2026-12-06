@@ -1,0 +1,33 @@
+---
+interface Props {
+  candidate: any;
+  links: any;
+  generatedAt: string;
+}
+
+const { candidate, links, generatedAt } = Astro.props;
+const syncDate = generatedAt ? generatedAt.slice(0, 10) : '2026';
+---
+
+<footer class="border-t border-white/5 py-12 text-center text-xs text-slate-500 space-y-4">
+  <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400 px-4">
+    <a href={links.github} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+      <i class="fa-brands fa-github"></i> GitHub
+    </a>
+    <a href={links.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">
+      <i class="fa-brands fa-linkedin"></i> LinkedIn
+    </a>
+    <a href={`mailto:${links.email}`} class="hover:text-red-400 transition-colors">
+      <i class="fa-solid fa-envelope"></i> Email
+    </a>
+    <a href={links.cv_viewer} class="hover:text-indigo-400 transition-colors">
+      <i class="fa-solid fa-file-contract"></i> Official CV
+    </a>
+    <a href={links.knowledge_hub} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">
+      <i class="fa-solid fa-brain"></i> GraphMind Knowledge Garden
+    </a>
+  </div>
+  <p>
+    © {new Date().getFullYear()} {candidate.name} (Nolan). Built with Astro & RenderCV · Synced {syncDate}.
+  </p>
+</footer>

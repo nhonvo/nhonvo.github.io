@@ -1,0 +1,444 @@
+{
+  "generated_at": "2026-12-06T04:30:49Z",
+  "candidate": {
+    "name": "Vo Thuong Truong Nhon",
+    "headline": "Senior .NET Backend Engineer | Cloud & Distributed Systems | Agentic AI Workflows",
+    "location": "Ho Chi Minh City, Vietnam",
+    "email": "vothuongtruongnhon2002@gmail.com",
+    "website": "https://nhonvo.github.io/",
+    "summary": "Backend Engineer with 4 years of experience building high-throughput systems for US logistics enterprises and AI platforms. Strong expertise in **C# (.NET 8/10)**, **AWS**, distributed caching, and event-driven microservices. Passionate about Clean Architecture, mentorship, and leveraging **GenAI & LLM agentic workflows** to automate engineering operations."
+  },
+  "hero": {
+    "short_name": "Nhon Vo",
+    "nickname": "Nolan",
+    "role_subtitle": "Portfolio & Projects",
+    "status_badge": "Open for Senior Backend & Cloud Roles",
+    "avatar": "/assets/images/avatar.jpg",
+    "avatar_fallback": "https://github.com/nhonvo.png",
+    "tagline": "Senior .NET Backend Engineer & Cloud Architect. 4 years of experience building event-driven microservices, high-throughput logistics & financial backends, and AI agentic automation on C# (.NET 8/10) and AWS.",
+    "metrics": [
+      {
+        "value": "4+",
+        "label": "Years Experience",
+        "accent": "white"
+      },
+      {
+        "value": "3x",
+        "label": "1st Prize Awards",
+        "accent": "indigo"
+      },
+      {
+        "value": "7+",
+        "label": "Cloud & Dev Certs",
+        "accent": "cyan"
+      }
+    ],
+    "profile_card": {
+      "title": "Vo Thuong Truong Nhon",
+      "subtitle": "Software Engineer | Nolan",
+      "status": "Active",
+      "specs": [
+        {
+          "label": "Core Runtime",
+          "value": ".NET 8.0 / 10, ASP.NET Core"
+        },
+        {
+          "label": "Cloud Stack",
+          "value": "AWS (ECS, SQS, SNS, Bedrock)"
+        },
+        {
+          "label": "Data Stores",
+          "value": "PostgreSQL, pgvector, Redis"
+        },
+        {
+          "label": "Architecture",
+          "value": "Clean Arch, CQRS, MediatR, DDD"
+        },
+        {
+          "label": "Official Resume",
+          "value": "Automated RenderCV (Typst)",
+          "highlight": true
+        }
+      ]
+    }
+  },
+  "links": {
+    "portfolio": "https://nhonvo.github.io/",
+    "cv_viewer": "/cv.html",
+    "cv_one_page_pdf": "/pdf/cv_one_page.pdf",
+    "cv_master_pdf": "/pdf/cv_master.pdf",
+    "knowledge_hub": "https://learning-three-flax.vercel.app/",
+    "knowledge_hub_repo": "https://github.com/nhonvo/quartz-mastery-portal",
+    "github": "https://github.com/nhonvo",
+    "linkedin": "https://www.linkedin.com/in/truongnhon/",
+    "youtube": "https://www.youtube.com/@nhonvo-dev",
+    "email": "vothuongtruongnhon2002@gmail.com"
+  },
+  "knowledge_garden": {
+    "title": "Technical Blog Transitioned to GraphMind",
+    "badge": "Digital Garden",
+    "description": "My standalone blog has merged into GraphMind, a unified Quartz digital garden hosted on Vercel. Explore deep dives on .NET internals, AWS architecture patterns, and system design tear-downs.",
+    "url": "https://learning-three-flax.vercel.app/"
+  },
+  "experience": [
+    {
+      "company": "FPT Software (LMS.Robusta — C99 US Logistics Enterprise)",
+      "position": "Middle .NET Backend Engineer",
+      "location": "Ho Chi Minh City, Vietnam",
+      "start_date": "Jan 2025",
+      "end_date": "Present",
+      "summary": "Architecting AI-assisted developer enablement platforms and event-driven logistics microservices serving a $100M+ US logistics enterprise.",
+      "highlights": [
+        "**Superchat Slack App (C#, .NET Core, AWS Bedrock, Internal MCP):** Architected an AI-powered Slack application connecting internal MCP servers (`cai-mcp`) with **AWS Bedrock** for developer workflow automation, log queries, and instant incident triage.",
+        "**Autonomous Agentic Loops:** Implemented multi-step agentic tool orchestration in Slack to chain internal MCP tools, stream real-time AI responses, and automate slash commands (vehicle list email notifications, Rally user story scanning, daily standup reports).",
+        "**Robusta Knowledge Base (RAG, pgvector, AWS Bedrock):** Engineered continuous ingestion pipelines from Rally and GitHub APIs to chunk, embed, and index wikis, User Stories, and Features into **pgvector (PostgreSQL)** with conversational context retrieval and direct record citations — cutting onboarding time by **30%**.",
+        "**Consumer API (Hangfire, AWS SNS/SQS, DynamoDB, Redis):** Refactored multi-event shipment orchestration using the Handler Pattern and Dead-Letter Queue (**DLQ**) routing, processing **50k+ daily events**, cutting job failures by **15%**, and building **New Relic** latency dashboards.",
+        "**Sidecar Architecture & Scheduling:** Decoupled REST ingestion from async background workers via the **sidecar pattern** and designed timezone/DST-aware carrier shipment scheduling schemas."
+      ]
+    },
+    {
+      "company": "FPT Software (LMS.Robusta — C99 US Logistics Enterprise)",
+      "position": "Junior .NET Backend Engineer",
+      "location": "Ho Chi Minh City, Vietnam",
+      "start_date": "Sep 2023",
+      "end_date": "Dec 2024",
+      "summary": "Built and scaled mission-critical quoting, geographic routing, and transit order gateway microservices on AWS and .NET.",
+      "highlights": [
+        "**Quotes API (C#, .NET Core, AWS ECS, Aurora PostgreSQL, Valkey):** Engineered and scaled a vehicle shipping quote REST API handling **200k+ daily requests** across US retail/carrier channels (multi-vehicle orders, B2B/B2C routing, expedited quotes).",
+        "**Distributed Caching Optimization:** Designed **AWS Valkey** caching strategy reducing database load by **40%** and cutting p95 latency from 500ms down to **95ms**.",
+        "**Google Routes & Security:** Led migration to **Google Routes API**, onboarded services to internal Identity Provider (**CIP**), configured **GitHub Dependabot**, and maintained **>90% test coverage** with **xUnit** and **WireMock**.",
+        "**Hub Service (Hangfire, AWS SNS/SQS, Google Routes API):** Engineered nearest-hub routing combining Haversine formula and Google Routes API with monthly Hangfire recalculations and automated ZIP code sync (**ZipCode.com / F-TPP**), filtering out non-serviceable military/island zones.",
+        "**Ready Proxy (.NET Minimal APIs, PostgreSQL, Splunk, CIP):** Maintained high-availability transit order gateway forwarding lifecycle events across **1M+ orders** with zero data loss, custom partner prefix routing, and **~90% unit test coverage**."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Ho Chi Minh City University of Technology (HUTECH)",
+      "area": "Software Engineering",
+      "degree": "BS",
+      "location": "Ho Chi Minh City, Vietnam",
+      "start_date": "Sep 2020",
+      "end_date": "Sep 2024",
+      "highlights": [
+        "**GPA:** 3.76 / 4.00 — Top 1% Talent Scholarship (K20 Intake)"
+      ]
+    }
+  ],
+  "featured_projects": [
+    {
+      "title": "Finance Command Center",
+      "category": "Full-Stack",
+      "badge": "Flagship Web App",
+      "badge_tone": "indigo",
+      "status": "Live Demo",
+      "status_tone": "emerald",
+      "description": "Forensic financial dashboard and transaction analytics platform with automated transaction categorization, anomaly detection, cash-flow forecasting, and granular portfolio analytics.",
+      "stack": [
+        "React 19",
+        ".NET 9",
+        "Node.js",
+        "Tailwind CSS",
+        "Gemini AI"
+      ],
+      "demo_url": "https://finance-dashboard-app-09cl.onrender.com",
+      "repo_url": null,
+      "is_private_repo": true
+    },
+    {
+      "title": "Clean Architecture .NET 8.0",
+      "category": "Backend",
+      "badge": "Production Boilerplate",
+      "badge_tone": "indigo",
+      "status": "100+ Stars",
+      "status_tone": "amber",
+      "description": "Industry-grade boilerplate template for enterprise .NET 8 Web APIs. Implements strict CQRS with MediatR, Domain-Driven Design (DDD), EF Core 8 with SQL Server, JWT auth, and k6 load testing.",
+      "stack": [
+        ".NET 8.0",
+        "C#",
+        "EF Core",
+        "CQRS",
+        "k6"
+      ],
+      "demo_url": null,
+      "repo_url": "https://github.com/nhonvo/clean-architecture-net-8.0",
+      "is_private_repo": false
+    },
+    {
+      "title": "Nobita Smart Digital Bank",
+      "category": "Hackathon",
+      "badge": "Hackathon 1st Prize",
+      "badge_tone": "amber",
+      "status": "FinTech",
+      "status_tone": "slate",
+      "image": "/assets/images/Project/hdbank-project.png",
+      "image_caption": "Nobita Smart Digital Bank — 1st Prize HDBank Hackathon 2022",
+      "description": "Full-stack digital banking ecosystem built during HDBank Hackathon 2022, securing 1st Prize. Seamlessly integrated with HDBank Open API for secure account verification and peer-to-peer transfers.",
+      "stack": [
+        "ASP.NET Core",
+        "Flutter",
+        "SQL Server",
+        "HDBank APIs"
+      ],
+      "demo_url": null,
+      "repo_url": null,
+      "is_private_repo": false
+    },
+    {
+      "title": "Inventory Management (Alerts)",
+      "category": "Backend",
+      "badge": "Supply Chain & Alerts",
+      "badge_tone": "indigo",
+      "status": ".NET 10 Clean Arch",
+      "status_tone": "cyan",
+      "description": "Event-driven stock evaluation platform built on .NET 10 Clean Architecture and Next.js 15. Automated background evaluation via AWS SQS & Hangfire with Redis Cache-Aside achieving p95 < 75ms.",
+      "stack": [
+        ".NET 10",
+        "Next.js 15",
+        "AWS SQS",
+        "Hangfire",
+        "Redis"
+      ],
+      "demo_url": "https://inventory-management-system-ashen-eta.vercel.app",
+      "repo_url": "https://github.com/nhonvo/InventoryManagementSystem",
+      "is_private_repo": false
+    },
+    {
+      "title": "BinhDinhFood Marketplace",
+      "category": "Full-Stack",
+      "badge": "E-Commerce",
+      "badge_tone": "indigo",
+      "status": "Full-Stack",
+      "status_tone": "slate",
+      "image": "/assets/images/Project/binh-dinh-food.png",
+      "image_caption": "BinhDinhFood E-Commerce Platform",
+      "description": "Specialized e-commerce marketplace promoting regional Vietnamese culinary products. Complete catalog management, order fulfillment workflows, and payment gateway integration.",
+      "stack": [
+        "ASP.NET Core",
+        "Entity Framework",
+        "SQL Server"
+      ],
+      "demo_url": null,
+      "repo_url": "https://github.com/nhonvo/BinhDinhFood",
+      "is_private_repo": false
+    },
+    {
+      "title": "GraphMind Mastery Portal",
+      "category": "Knowledge",
+      "badge": "Digital Garden",
+      "badge_tone": "cyan",
+      "status": "Live Portal",
+      "status_tone": "emerald",
+      "description": "Unified Software Engineering & Cloud Mastery Portal built with Quartz and Obsidian. Serves as an interconnected technical knowledge graph covering .NET, AWS, and system design.",
+      "stack": [
+        "Quartz",
+        "Obsidian",
+        "Markdown",
+        "Vercel"
+      ],
+      "demo_url": "https://learning-three-flax.vercel.app/",
+      "repo_url": "https://github.com/nhonvo/quartz-mastery-portal",
+      "is_private_repo": false
+    }
+  ],
+  "tech_stack": [
+    {
+      "title": "Backend & Languages",
+      "icon": "code",
+      "accent": "indigo",
+      "items": [
+        "C#",
+        ".NET 8 / 10",
+        "ASP.NET Core",
+        "Python",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "Cloud & Infrastructure",
+      "icon": "cloud",
+      "accent": "cyan",
+      "items": [
+        "AWS ECS",
+        "AWS SQS / SNS",
+        "AWS Bedrock",
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "title": "Databases & Vector",
+      "icon": "database",
+      "accent": "emerald",
+      "items": [
+        "PostgreSQL",
+        "pgvector",
+        "MS SQL Server",
+        "Redis / Valkey",
+        "MongoDB"
+      ]
+    },
+    {
+      "title": "Architecture & Patterns",
+      "icon": "cubes",
+      "accent": "amber",
+      "items": [
+        "Clean Architecture",
+        "CQRS & MediatR",
+        "Event-Driven",
+        "MCP Protocol"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "GitHub Copilot (GH300)",
+      "issuer": "Microsoft / GitHub",
+      "year": "2026",
+      "icon": "wand-magic-sparkles",
+      "accent": "indigo",
+      "description": "Professional accreditation in AI-assisted software delivery and developer acceleration.",
+      "verify_url": "https://learn.microsoft.com/api/credentials/share/en-us/nhonvo/BA1E3C592CEC7780"
+    },
+    {
+      "title": "AWS Cloud Architecture",
+      "issuer": "Udacity Nanodegree",
+      "year": "2024",
+      "icon": "cloud",
+      "accent": "amber",
+      "description": "High availability, disaster recovery, resilience, and infrastructure automation at scale.",
+      "verify_url": "https://www.udacity.com/certificate/e/664f07ee-65ad-11ef-a192-d776ea27f5c9"
+    },
+    {
+      "title": "Katalon Certified Expert",
+      "issuer": "Katalon Academy",
+      "year": "2024",
+      "icon": "vial-circle-check",
+      "accent": "emerald",
+      "description": "Advanced test automation frameworks, continuous testing orchestration, and CI/CD pipelines.",
+      "verify_url": "https://academy.katalon.com/mcertificate/6655d776daab4"
+    },
+    {
+      "title": "MongoDB Certified Associate",
+      "issuer": "MongoDB University",
+      "year": "2023 / 2024",
+      "icon": "leaf",
+      "accent": "emerald",
+      "image": "/assets/images/Certificate/mongo-cert.jpg",
+      "image_caption": "MongoDB Certified Associate Developer — Official Certificate",
+      "description": "Document data modeling, aggregation pipelines, indexing strategies, and query performance.",
+      "verify_url": "https://learn.mongodb.com/c/G5hEeS7nRIaWzcVDQkCQFA"
+    },
+    {
+      "title": "Cloud Developer Nanodegree",
+      "issuer": "Udacity",
+      "year": "2023",
+      "icon": "server",
+      "accent": "cyan",
+      "description": "Serverless applications, Docker container orchestration, and AWS microservices.",
+      "verify_url": "https://confirm.udacity.com/e/f5009d0c-3b21-11ee-b039-dfe669e63fdd"
+    },
+    {
+      "title": "SQL Nanodegree",
+      "issuer": "Udacity",
+      "year": "2024",
+      "icon": "database",
+      "accent": "indigo",
+      "description": "Relational schema design, complex analytical queries, and query plan optimization.",
+      "verify_url": "https://confirm.udacity.com/e/382c1482-bb86-11ee-9bdf-ebd6686d311a"
+    }
+  ],
+  "honors": [
+    {
+      "title": "HDBank Hackathon 2022 (1st Prize)",
+      "org": "HDBank & HUTECH",
+      "year": "2022",
+      "badge": "1st Prize",
+      "accent": "amber",
+      "image": "/assets/images/Competition/hdbank.jpg",
+      "image_caption": "First Prize — HDBank Hackathon 2022 Award Ceremony (Nobita Digital Bank)",
+      "description": "Won 1st place in national banking technology hackathon with \"Nobita Smart Digital Bank\" integrated into the HDBank Open API ecosystem.",
+      "article_url": "https://www.hutech.edu.vn/homepage/tin-tuc/hoat-dong-sinh-vien/14607882-khoa-cong-nghe-thong-tin-to-chuc-vong-chung-ket-va-le-trao-giai-cuoc-thi-hdbank-hackathon-2022"
+    },
+    {
+      "title": "IT Got Talent Contest (Table B Champion)",
+      "org": "Faculty of IT, HUTECH",
+      "year": "2022",
+      "badge": "1st Prize",
+      "accent": "amber",
+      "image": "/assets/images/Competition/it-got-talent.jpg",
+      "image_caption": "First Prize (Table B) — HUTECH IT Got Talent 2022 Contest",
+      "description": "Awarded 1st place in university-wide IT talent competition for advanced FinTech application architecture and real-time transaction processing.",
+      "article_url": "https://www.hutech.edu.vn/khoacntt/tin-tuc/tin-tuc-su-kien/14608074-chung-ket-cuoc-thi-tim-kiem-tai-nang-cntt-2022-hutech-it-got-talent-2022"
+    },
+    {
+      "title": "Top 1 GPA Talent Scholarship",
+      "org": "HUTECH University",
+      "year": "2022",
+      "badge": "Top 1 GPA",
+      "accent": "indigo",
+      "image": "/assets/images/Competition/scholarship2021-2022.jpg",
+      "image_caption": "Top 1 GPA — K20 HUTECH Talent Scholarship 2021-2022",
+      "description": "Highest academic GPA achievement recognition for K20 software engineering intake, accompanied by full academic merit scholarship."
+    },
+    {
+      "title": "Top 3 GPA Talent Scholarship",
+      "org": "HUTECH University",
+      "year": "2021",
+      "badge": "Top 3 GPA",
+      "accent": "indigo",
+      "image": "/assets/images/Competition/scholarship2020-2021.jpg",
+      "image_caption": "Top 3 GPA — K20 HUTECH Talent Scholarship 2020-2021",
+      "description": "Academic excellence recognition and talent scholarship for freshman intake cohort in Software Engineering."
+    },
+    {
+      "title": "AI Challenge HCMC (2022)",
+      "org": "Ho Chi Minh City",
+      "year": "2022",
+      "badge": "AI Challenge",
+      "accent": "cyan",
+      "image": "/assets/images/Competition/AI-Challenge.jpg",
+      "image_caption": "Consolation Prize — Ho Chi Minh City AI Challenge 2022",
+      "description": "Consolation Prize at the municipal AI Challenge competition organized by the HCMC Department of Information and Communications."
+    },
+    {
+      "title": "My First Website Competition (2022)",
+      "org": "HUTECH University",
+      "year": "2022",
+      "badge": "Web Contest",
+      "accent": "slate",
+      "image": "/assets/images/Competition/my-first-website.jpg",
+      "image_caption": "Consolation Prize — My First Website Competition 2022",
+      "description": "Consolation Prize in the university-wide front-end and web engineering showcase contest."
+    },
+    {
+      "title": "Student of 5 Merits (\"Sinh Viên 5 Tốt\")",
+      "org": "Vietnam Students' Association",
+      "year": "2020–2023",
+      "badge": "5 Merits Award",
+      "accent": "emerald",
+      "image": "/assets/images/Competition/sv5t2021.jpg",
+      "image_caption": "Student of 5 Merits (Sinh Viên 5 Tốt) University Award",
+      "description": "Prestigious recognition across consecutive years fulfilling 5 criteria: Ethics, Academics, Physical Fitness, Volunteering, and Global Integration."
+    },
+    {
+      "title": "Speckathon 2026 (Top 1 Spec Game)",
+      "org": "FPT Software",
+      "year": "2026",
+      "badge": "Top 1 Hackathon",
+      "accent": "amber",
+      "footer_note": "FPT Software Division Champion",
+      "description": "Secured Top 1 in FPT Software's AI-assisted rapid game development hackathon, authoring spec-driven architectures leveraging Claude Code and agentic tooling."
+    },
+    {
+      "title": "Top Employee Award (2025)",
+      "org": "FPT Software",
+      "year": "2025",
+      "badge": "Best Performance",
+      "accent": "indigo",
+      "description": "Recognized with Best Performance of the quarter and across LMS business unit for architecting high-throughput logistics microservices and incident triage tooling.",
+      "article_url": "https://www.linkedin.com/feed/update/urn:li:activity:7342420219941765121/",
+      "article_label": "View on LinkedIn"
+    }
+  ]
+}

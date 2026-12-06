@@ -1,0 +1,116 @@
+---
+interface Props {
+  candidate: any;
+  hero: any;
+  links: any;
+}
+
+const { candidate, hero, links } = Astro.props;
+
+const metricColor = (accent: string) => {
+  if (accent === 'indigo') return 'text-indigo-400';
+  if (accent === 'cyan') return 'text-cyan-400';
+  return 'text-white';
+};
+---
+
+<section id="about" class="max-w-7xl mx-auto px-6 pt-12 pb-16">
+  <div class="grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7 space-y-6">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-indigo-950/60 border border-indigo-700/50 text-indigo-300 text-xs font-mono">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>{hero.status_badge}</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+        Hi, I'm <span class="gradient-text">{candidate.name}</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed max-w-2xl">
+        {hero.tagline}
+      </p>
+
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a
+          href="#projects"
+          class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-xl shadow-indigo-600/25 transition-all hover:scale-105 flex items-center gap-2"
+        >
+          <i class="fa-solid fa-rocket"></i> Explore Flagship Projects
+        </a>
+        <a
+          href={links.cv_viewer}
+          class="px-6 py-3 rounded-xl glass-card hover:bg-slate-800 text-white font-semibold text-sm transition-all hover:scale-105 flex items-center gap-2 border border-indigo-500/30"
+        >
+          <i class="fa-solid fa-file-lines text-indigo-400"></i> Open CV Viewer
+        </a>
+        <a
+          href="#honors"
+          class="px-6 py-3 rounded-xl bg-amber-950/40 border border-amber-600/50 hover:bg-amber-900/40 text-amber-300 font-semibold text-sm transition-all flex items-center gap-2"
+        >
+          <i class="fa-solid fa-award"></i> View Honors & Awards
+        </a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/10 max-w-lg">
+        {hero.metrics.map((m: any) => (
+          <div>
+            <div class={`text-3xl font-extrabold font-mono ${metricColor(m.accent)}`}>{m.value}</div>
+            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">{m.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 flex justify-center">
+      <div class="relative w-full max-w-md">
+        <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 opacity-25 blur-2xl"></div>
+        <div class="relative glass-card rounded-2xl p-6 border border-white/10 space-y-6">
+          <div class="flex items-center justify-between pb-4 border-b border-white/10">
+            <div class="flex items-center gap-4">
+              <img
+                src={hero.avatar}
+                alt={candidate.name}
+                class="w-14 h-14 rounded-2xl object-cover border-2 border-indigo-500/50 shadow-md"
+                onerror={`this.src='${hero.avatar_fallback}'`}
+              />
+              <div>
+                <div class="font-bold text-white text-base">{hero.profile_card.title}</div>
+                <div class="text-xs text-indigo-300 font-mono">{hero.profile_card.subtitle}</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
+              {hero.profile_card.status}
+            </span>
+          </div>
+
+          <div class="space-y-3 text-xs text-slate-300 font-mono">
+            {hero.profile_card.specs.map((spec: any) => (
+              <div class="flex justify-between gap-2 py-1.5 border-b border-white/5">
+                <span class="text-slate-500 shrink-0">{spec.label}:</span>
+                <span class={spec.highlight ? 'text-indigo-400 font-bold text-right' : 'text-white text-right'}>
+                  {spec.value}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div class="pt-2 flex gap-3">
+            <a
+              href={links.cv_viewer}
+              class="flex-1 py-2.5 text-center rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+            >
+              <i class="fa-solid fa-file-contract"></i> View CV
+            </a>
+            <a
+              href={links.cv_one_page_pdf}
+              download
+              class="flex-1 py-2.5 text-center rounded-lg glass-card hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+            >
+              <i class="fa-solid fa-download"></i> 1-Page PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

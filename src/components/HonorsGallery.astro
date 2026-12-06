@@ -1,0 +1,133 @@
+---
+interface Props {
+  honors: any[];
+}
+
+const { honors } = Astro.props;
+
+const toneMap: Record<string, { border: string; pill: string; meta: string; btn: string }> = {
+  amber: {
+    border: 'border-amber-500/20',
+    pill: 'bg-amber-500 text-slate-950',
+    meta: 'text-amber-400',
+    btn: 'bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border-amber-700/40',
+  },
+  indigo: {
+    border: 'border-indigo-500/20',
+    pill: 'bg-indigo-500 text-white',
+    meta: 'text-indigo-400',
+    btn: 'bg-indigo-950/60 hover:bg-indigo-900/60 text-indigo-300 border-indigo-700/40',
+  },
+  cyan: {
+    border: 'border-cyan-500/20',
+    pill: 'bg-cyan-500 text-slate-950',
+    meta: 'text-cyan-400',
+    btn: 'bg-cyan-950/60 hover:bg-cyan-900/60 text-cyan-300 border-cyan-700/40',
+  },
+  emerald: {
+    border: 'border-emerald-500/20',
+    pill: 'bg-emerald-500 text-slate-950',
+    meta: 'text-emerald-400',
+    btn: 'bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 border-emerald-700/40',
+  },
+  slate: {
+    border: 'border-slate-700',
+    pill: 'bg-slate-700 text-slate-200',
+    meta: 'text-slate-400',
+    btn: 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700',
+  },
+};
+---
+
+<section id="honors" class="max-w-7xl mx-auto px-6 py-16">
+  <div class="text-center max-w-2xl mx-auto mb-12">
+    <div class="text-xs font-mono uppercase text-amber-400 tracking-wider">Achievements</div>
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Honors, Hackathons & Awards</h2>
+    <p class="text-sm text-slate-400 mt-2">
+      Verified first-prize competition awards, talent scholarships, and hackathon honors. Click any certificate to inspect full resolution.
+    </p>
+  </div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {honors.map((h: any) => {
+      const tone = toneMap[h.accent] || toneMap.indigo;
+      return h.image ? (
+        <article class={`glass-card rounded-2xl overflow-hidden flex flex-col justify-between border ${tone.border}`}>
+          <div>
+            <div class="gallery-img-container h-48 bg-slate-900">
+              <img
+                src={h.image}
+                alt={h.title}
+                loading="lazy"
+                class="w-full h-full object-cover preview-img"
+                data-caption={h.image_caption || h.title}
+              />
+              <div class="gallery-overlay">
+                <span class={`px-2.5 py-1 rounded-md text-xs font-mono font-bold ${tone.pill}`}>
+                  <i class="fa-solid fa-trophy mr-1"></i> {h.badge}
+                </span>
+              </div>
+            </div>
+            <div class="p-5">
+              <div class={`text-xs font-mono mb-1 ${tone.meta}`}>{h.org} • {h.year}</div>
+              <h3 class="font-bold text-white text-base mb-2">{h.title}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">{h.description}</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0 flex gap-2">
+            <button
+              type="button"
+              data-modal-src={h.image}
+              data-modal-caption={h.image_caption || h.title}
+              class={`modal-trigger flex-1 py-1.5 text-center rounded-lg text-xs font-semibold transition-colors border cursor-pointer ${tone.btn}`}
+            >
+              <i class="fa-solid fa-expand mr-1"></i> View Certificate
+            </button>
+            {h.article_url && (
+              <a
+                href={h.article_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors"
+              >
+                {h.article_label || 'Article'} ↗
+              </a>
+            )}
+          </div>
+        </article>
+      ) : (
+        <article class={`glass-card rounded-2xl p-6 flex flex-col justify-between border ${tone.border}`}>
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class={`w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-lg ${tone.meta}`}>
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <span class={`px-2.5 py-1 rounded-md text-xs font-mono font-bold ${tone.pill}`}>
+                {h.badge}
+              </span>
+            </div>
+            <div class={`text-xs font-mono mb-1 ${tone.meta}`}>{h.org} • {h.year}</div>
+            <h3 class="font-bold text-white text-base mb-2">{h.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">{h.description}</p>
+          </div>
+          <div class="pt-4 border-t border-white/5 mt-4">
+            {h.article_url ? (
+              <a
+                href={h.article_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-1.5 text-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors block"
+              >
+                {h.article_label || 'View Details'} ↗
+              </a>
+            ) : (
+              <span class={`inline-flex items-center gap-1.5 text-xs font-mono ${tone.meta}`}>
+                <i class="fa-solid fa-check-circle"></i> {h.footer_note || h.org}
+              </span>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>

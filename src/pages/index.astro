@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import KnowledgeGardenBanner from '../components/KnowledgeGardenBanner.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import ProjectsGrid from '../components/ProjectsGrid.astro';
+import TechStack from '../components/TechStack.astro';
+import CertificationsGrid from '../components/CertificationsGrid.astro';
+import HonorsGallery from '../components/HonorsGallery.astro';
+import CvShowcase from '../components/CvShowcase.astro';
+import CommandMenu from '../components/CommandMenu.astro';
+import LightboxModal from '../components/LightboxModal.astro';
+import Footer from '../components/Footer.astro';
+import profile from '../data/profile.json';
+---
+
+<BaseLayout
+  title={`${profile.candidate.name} (${profile.hero.nickname}) — Web Portfolio & Engineering Showcase`}
+  description={`Personal Web Portfolio of ${profile.candidate.name} — ${profile.candidate.headline}`}
+>
+  <Header hero={profile.hero} links={profile.links} />
+
+  <main class="pt-28 pb-20">
+    <Hero candidate={profile.candidate} hero={profile.hero} links={profile.links} />
+    <KnowledgeGardenBanner garden={profile.knowledge_garden} />
+    <ExperienceTimeline experience={profile.experience} />
+    <ProjectsGrid projects={profile.featured_projects} />
+    <TechStack techStack={profile.tech_stack} />
+    <CertificationsGrid certifications={profile.certifications} />
+    <HonorsGallery honors={profile.honors} />
+    <CvShowcase candidate={profile.candidate} links={profile.links} />
+  </main>
+
+  <CommandMenu links={profile.links} />
+  <LightboxModal />
+  <Footer candidate={profile.candidate} links={profile.links} generatedAt={profile.generated_at} />
+</BaseLayout>

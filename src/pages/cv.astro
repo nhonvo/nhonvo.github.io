@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import profile from '../data/profile.json';
+---
+
+<BaseLayout
+  title={`Curriculum Vitae — ${profile.candidate.name}`}
+  description={`Official compiled Curriculum Vitae of ${profile.candidate.name} — ${profile.candidate.headline}`}
+  fullViewport={true}
+>
+  <div class="h-[60px] bg-slate-900/95 backdrop-blur-md border-b border-white/10 px-3 sm:px-6 flex items-center justify-between z-50 shrink-0">
+    <div class="flex items-center gap-3">
+      <a
+        href="/"
+        title="Back to Web Portfolio"
+        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+      >
+        <i class="fa-solid fa-arrow-left"></i>
+        <span class="hidden sm:inline">Portfolio</span>
+      </a>
+
+      <div class="flex gap-1 bg-slate-800/80 p-1 rounded-xl border border-white/10">
+        <button
+          type="button"
+          id="tabOnePage"
+          class="cv-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-600/30 transition-all cursor-pointer"
+          data-target="one_page"
+        >
+          <i class="fa-solid fa-file-contract"></i>
+          <span class="hidden md:inline">Executive 1-Page</span>
+        </button>
+        <button
+          type="button"
+          id="tabFull"
+          class="cv-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 text-slate-400 hover:text-white transition-all cursor-pointer"
+          data-target="full"
+        >
+          <i class="fa-solid fa-file-lines"></i>
+          <span class="hidden md:inline">Master Full CV</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a
+        id="openNewTabBtn"
+        href={profile.links.cv_one_page_pdf}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+      >
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <span class="hidden sm:inline">Open Fullscreen</span>
+      </a>
+      <a
+        id="downloadBtn"
+        href={profile.links.cv_one_page_pdf}
+        download
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-indigo-500 to-cyan-500 hover:opacity-90 shadow-md shadow-indigo-500/30 transition-all"
+      >
+        <i class="fa-solid fa-download"></i>
+        <span class="hidden sm:inline">Download PDF</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="flex-1 w-full bg-[#181d28]">
+    <object
+      id="pdfObject"
+      data={profile.links.cv_one_page_pdf}
+      type="application/pdf"
+      class="w-full h-full border-0"
+    >
+      <div class="h-full flex flex-col items-center justify-center gap-5 p-8 text-center bg-[#090d16]">
+        <i class="fa-solid fa-file-pdf text-6xl text-indigo-500"></i>
+        <h3 class="text-xl font-bold text-white">Curriculum Vitae (PDF)</h3>
+        <p class="text-sm text-slate-400 max-w-md">
+          Your browser does not support inline PDF preview. Download the compiled PDF directly below.
+        </p>
+        <a
+          id="fallbackDownloadBtn"
+          href={profile.links.cv_one_page_pdf}
+          download
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500"
+        >
+          <i class="fa-solid fa-download"></i> Download PDF
+        </a>
+      </div>
+    </object>
+  </div>
+
+  <script>
+    const cvTargets: Record<string, string> = {
+      one_page: '/pdf/cv_one_page.pdf',
+      full: '/pdf/cv_master.pdf',
+    };
+
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.cv-tab');
+    const pdfObject = document.getElementById('pdfObject') as HTMLObjectElement | null;
+    const downloadBtn = document.getElementById('downloadBtn') as HTMLAnchorElement | null;
+    const openNewTabBtn = document.getElementById('openNewTabBtn') as HTMLAnchorElement | null;
+    const fallbackBtn = document.getElementById('fallbackDownloadBtn') as HTMLAnchorElement | null;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.target || 'one_page';
+        const path = cvTargets[key];
+        if (!path) return;
+
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.className = active
+            ? 'cv-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-600/30 transition-all cursor-pointer'
+            : 'cv-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 text-slate-400 hover:text-white transition-all cursor-pointer';
+        });
+
+        if (pdfObject) pdfObject.data = path;
+        if (downloadBtn) downloadBtn.href = path;
+        if (openNewTabBtn) openNewTabBtn.href = path;
+        if (fallbackBtn) fallbackBtn.href = path;
+      });
+    });
+  </script>
+</BaseLayout>

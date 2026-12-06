@@ -1,0 +1,160 @@
+---
+interface Props {
+  projects: any[];
+}
+
+const { projects } = Astro.props;
+const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
+
+const badgeClass = (tone: string) => {
+  if (tone === 'amber') return 'bg-amber-950/80 text-amber-300 border-amber-700/50';
+  if (tone === 'cyan') return 'bg-cyan-950/80 text-cyan-300 border-cyan-700/50';
+  return 'bg-indigo-950/80 text-indigo-300 border-indigo-700/50';
+};
+
+const statusClass = (tone: string) => {
+  if (tone === 'emerald') return 'text-emerald-400';
+  if (tone === 'amber') return 'text-amber-400';
+  if (tone === 'cyan') return 'text-cyan-400';
+  return 'text-slate-400';
+};
+---
+
+<section id="projects" class="max-w-7xl mx-auto px-6 py-16">
+  <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+    <div>
+      <div class="text-xs font-mono uppercase text-indigo-400 tracking-wider">Showcase</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Featured Flagship Projects</h2>
+    </div>
+    <p class="text-sm text-slate-400 max-w-md">
+      Production applications and enterprise templates showcasing clean architecture, cloud resiliency, and system automation.
+    </p>
+  </div>
+
+  <!-- Category Filter Pills -->
+  <div class="flex flex-wrap gap-2 mb-10" id="project-filters">
+    {categories.map((cat, idx) => (
+      <button
+        type="button"
+        data-filter={cat}
+        class:list={[
+          'project-filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer',
+          idx === 0
+            ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/25'
+            : 'bg-slate-900/70 text-slate-400 border-white/10 hover:text-white hover:border-indigo-500/40',
+        ]}
+      >
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+    {projects.map((p: any) => (
+      <article
+        data-category={p.category}
+        class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-4 gap-2">
+            <span class={`px-3 py-1 rounded-full text-xs font-mono border ${badgeClass(p.badge_tone)}`}>
+              {p.badge}
+            </span>
+            <span class={`text-xs font-mono flex items-center gap-1.5 ${statusClass(p.status_tone)}`}>
+              {p.status_tone === 'emerald' && <span class="w-2 h-2 rounded-full bg-emerald-400"></span>}
+              {p.status_tone === 'amber' && <i class="fa-solid fa-star"></i>}
+              {p.status}
+            </span>
+          </div>
+
+          {p.image && (
+            <div class="mb-4 gallery-img-container rounded-xl overflow-hidden border border-white/10 max-h-36">
+              <img
+                src={p.image}
+                alt={p.title}
+                loading="lazy"
+                class="w-full h-36 object-cover preview-img cursor-pointer"
+                data-caption={p.image_caption || p.title}
+              />
+            </div>
+          )}
+
+          <h3 class="text-xl font-bold text-white mb-2">{p.title}</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-6">{p.description}</p>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            {p.stack.map((tech: string) => (
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800 text-slate-300">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+          {p.demo_url && (
+            <a
+              href={p.demo_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 text-center py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors"
+            >
+              <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live Demo
+            </a>
+          )}
+
+          {p.repo_url ? (
+            <a
+              href={p.repo_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                'text-center py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors',
+                p.demo_url ? 'px-3.5' : 'flex-1',
+              ]}
+            >
+              <i class="fa-brands fa-github mr-1"></i> {p.demo_url ? 'Repo' : 'View Repository'}
+            </a>
+          ) : p.is_private_repo ? (
+            <span
+              title="Private commercial/personal repository"
+              class="px-3 py-2 rounded-lg bg-slate-900/80 text-slate-400 border border-white/10 text-xs font-mono inline-flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-lock text-[10px]"></i> Private Repo
+            </span>
+          ) : p.image ? (
+            <button
+              type="button"
+              data-modal-src={p.image}
+              data-modal-caption={p.image_caption || p.title}
+              class="modal-trigger flex-1 text-center py-2 rounded-lg bg-amber-600/80 hover:bg-amber-600 text-white text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <i class="fa-solid fa-image mr-1"></i> View Screenshot
+            </button>
+          ) : null}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.project-filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.project-card');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.filter || 'All';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'project-filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/25'
+          : 'project-filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer bg-slate-900/70 text-slate-400 border-white/10 hover:text-white hover:border-indigo-500/40';
+      });
+      cards.forEach((card) => {
+        const match = selected === 'All' || card.dataset.category === selected;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+</script>
